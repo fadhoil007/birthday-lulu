@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* Custom Animations & Styles in Tailwind CSS v4 */
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
+
+/* Base custom keyframe animations */
+@keyframes drift {
+  0% {
+    transform: translateX(-100%) translateY(var(--drift-offset-y, 0px));
+  }
+  100% {
+    transform: translateX(100vw) translateY(var(--drift-offset-y, 0px));
+  }
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes float-butterfly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(30px, -60px) rotate(10deg);
+  }
+  50% {
+    transform: translate(-20px, -130px) rotate(-10deg);
+  }
+  75% {
+    transform: translate(40px, -200px) rotate(5deg);
+  }
+  100% {
+    transform: translate(-10px, -280px) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flutter-left {
+  0%, 100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(70deg);
+  }
+}
+
+@keyframes flutter-right {
+  0%, 100% {
+    transform: rotateY(0deg);
+  }
+  50% {
+    transform: rotateY(-70deg);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 0.8;
+    box-shadow: 0 0 15px rgba(186, 230, 253, 0.4);
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 25px rgba(186, 230, 253, 0.7);
+  }
+}
+
+/* Custom animation classes */
+.animate-drift-slow {
+  animation: drift 120s linear infinite;
+}
+
+.animate-drift-medium {
+  animation: drift 80s linear infinite;
+}
+
+.animate-drift-fast {
+  animation: drift 45s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Custom Butterfly fluttering wings */
+.butterfly-wing-left {
+  transform-origin: right center;
+  animation: flutter-left 0.18s ease-in-out infinite alternate;
+}
+
+.butterfly-wing-right {
+  transform-origin: left center;
+  animation: flutter-right 0.18s ease-in-out infinite alternate;
+}
+
+.butterfly-flight {
+  animation: float-butterfly 8s ease-in-out forwards;
+}
+
+/* Custom styles */
+.text-glow-sky {
+  text-shadow: 0 0 12px rgba(14, 165, 233, 0.3);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-dark {
+  background: rgba(14, 116, 144, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f9ff;
+}
+::-webkit-scrollbar-thumb {
+  background: #bae6fd;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7dd3fc;
+}
+
+html {
+  scroll-behavior: smooth;
+}
